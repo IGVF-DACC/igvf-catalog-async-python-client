@@ -20,6 +20,7 @@ docs/CodingVariants.md
 docs/CodingVariantsFromGenes.md
 docs/CodingVariantsFromPhenotypes.md
 docs/CodingVariantsSummary.md
+docs/CollectionEndpoints.md
 docs/Complex.md
 docs/ComplexComplexAssembly.md
 docs/ComplexesFromProteins.md
@@ -195,6 +196,7 @@ igvf_catalog_async_client/models/coding_variants.py
 igvf_catalog_async_client/models/coding_variants_from_genes.py
 igvf_catalog_async_client/models/coding_variants_from_phenotypes.py
 igvf_catalog_async_client/models/coding_variants_summary.py
+igvf_catalog_async_client/models/collection_endpoints.py
 igvf_catalog_async_client/models/complex.py
 igvf_catalog_async_client/models/complex_complex_assembly.py
 igvf_catalog_async_client/models/complexes_from_proteins.py

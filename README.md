@@ -8,8 +8,8 @@ Our database uses 0-based, half-open coordinates for genomic coordinates in the 
 
 Data is licensed under the <a href=https://creativecommons.org/licenses/by/4.0/ target=\"_blank\">Creative Commons license</a> and the software is licensed under the <a href=https://spdx.org/licenses/MIT.html target=\"_blank\">MIT license</a>.
 
-- API version: 1.3.1.dev20261202204214
-- Package version: 1.3.1.dev20261202204214
+- API version: 1.3.1.dev20261202222459
+- Package version: 1.3.1.dev20261202222459
 - Generator version: 7.14.0
 
 This package is generated with [OpenAPI Generator](https://openapi-generator.tech) by
@@ -206,6 +206,7 @@ Class | Method | HTTP request | Description
 *AsyncIgvfCatalogApi* | [**variants_from_drugs**](docs/AsyncIgvfCatalogApi.md#variants_from_drugs) | **GET** /drugs/variants | 
 *AsyncIgvfCatalogApi* | [**files_filesets**](docs/AsyncIgvfCatalogApi.md#files_filesets) | **GET** /files-filesets | 
 *AsyncIgvfCatalogApi* | [**llm_query**](docs/AsyncIgvfCatalogApi.md#llm_query) | **POST** /llm-query | 
+*AsyncIgvfCatalogApi* | [**collection_endpoints**](docs/AsyncIgvfCatalogApi.md#collection_endpoints) | **GET** /collection-endpoints | 
 *AsyncIgvfCatalogApi* | [**gene_programs**](docs/AsyncIgvfCatalogApi.md#gene_programs) | **GET** /gene-programs | 
 *AsyncIgvfCatalogApi* | [**gene_programs_gene_programs**](docs/AsyncIgvfCatalogApi.md#gene_programs_gene_programs) | **GET** /gene-programs/gene-programs | 
 *AsyncIgvfCatalogApi* | [**genes_from_gene_programs**](docs/AsyncIgvfCatalogApi.md#genes_from_gene_programs) | **GET** /gene-programs/genes | 
@@ -237,6 +238,7 @@ Class | Method | HTTP request | Description
  - [CodingVariantsFromGenes](docs/CodingVariantsFromGenes.md)
  - [CodingVariantsFromPhenotypes](docs/CodingVariantsFromPhenotypes.md)
  - [CodingVariantsSummary](docs/CodingVariantsSummary.md)
+ - [CollectionEndpoints](docs/CollectionEndpoints.md)
  - [Complex](docs/Complex.md)
  - [ComplexComplexAssembly](docs/ComplexComplexAssembly.md)
  - [ComplexesFromProteins](docs/ComplexesFromProteins.md)

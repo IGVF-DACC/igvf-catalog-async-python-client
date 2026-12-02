@@ -14,6 +14,7 @@ Method | HTTP request | Description
 [**coding_variants_from_phenotypes**](AsyncIgvfCatalogApi.md#coding_variants_from_phenotypes) | **GET** /phenotypes/coding-variants | 
 [**coding_variants_from_variants**](AsyncIgvfCatalogApi.md#coding_variants_from_variants) | **GET** /variants/coding-variants | 
 [**coding_variants_summary**](AsyncIgvfCatalogApi.md#coding_variants_summary) | **GET** /coding-variants/phenotypes/score-summary | 
+[**collection_endpoints**](AsyncIgvfCatalogApi.md#collection_endpoints) | **GET** /collection-endpoints | 
 [**complexes**](AsyncIgvfCatalogApi.md#complexes) | **GET** /complexes | 
 [**complexes_from_proteins**](AsyncIgvfCatalogApi.md#complexes_from_proteins) | **GET** /proteins/complexes | 
 [**deprecated_coding_variants_summary**](AsyncIgvfCatalogApi.md#deprecated_coding_variants_summary) | **GET** /variants/phenotypes/score-summary | 
@@ -898,6 +899,78 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**List[CodingVariantsSummary]**](CodingVariantsSummary.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful response |  -  |
+**400** | Invalid input data |  -  |
+**401** | Authorization not provided |  -  |
+**403** | Insufficient access |  -  |
+**404** | Not found |  -  |
+**500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **collection_endpoints**
+> List[CollectionEndpoints] collection_endpoints(collection=collection, type=type)
+
+Look up which API endpoint(s) serve a given ArangoDB node/edge collection name (for example the names listed in a files_fileset's <code>collections</code> property, such as <code>genomic_elements_genes</code>). Useful for scripts/notebooks that need to turn a raw collection name into a matching API call instead of connecting to the database directly.<br><br>With no parameters, returns the entire mapping (every known node and edge collection). Filter by <code>collection</code> (exact collection name) and/or <code>type</code> (<code>node</code> or <code>edge</code>). A collection with an empty <code>endpoints</code> array currently has no dedicated API endpoint.
+
+### Example
+
+
+```python
+import igvf_catalog_async_client
+from igvf_catalog_async_client.models.collection_endpoints import CollectionEndpoints
+from igvf_catalog_async_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://catalog-api-dev.demo.igvf.org/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = igvf_catalog_async_client.Configuration(
+    host = "https://catalog-api-dev.demo.igvf.org/api"
+)
+
+
+# Enter a context with an instance of the API client
+async with igvf_catalog_async_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = igvf_catalog_async_client.AsyncIgvfCatalogApi(api_client)
+    collection = 'collection_example' # str |  (optional)
+    type = 'type_example' # str |  (optional)
+
+    try:
+        api_response = await api_instance.collection_endpoints(collection=collection, type=type)
+        print("The response of AsyncIgvfCatalogApi->collection_endpoints:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AsyncIgvfCatalogApi->collection_endpoints: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **collection** | **str**|  | [optional] 
+ **type** | **str**|  | [optional] 
+
+### Return type
+
+[**List[CollectionEndpoints]**](CollectionEndpoints.md)
 
 ### Authorization
 
