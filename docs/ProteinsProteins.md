@@ -6,8 +6,6 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | 
-**protein_1** | [**ProteinsProteinsProtein1**](ProteinsProteinsProtein1.md) |  | 
-**protein_2** | [**ProteinsProteinsProtein1**](ProteinsProteinsProtein1.md) |  | 
 **detection_method** | **str** |  | 
 **detection_method_code** | **str** |  | 
 **interaction_type** | **List[str]** |  | 
@@ -23,7 +21,8 @@ Name | Type | Description | Notes
 **pmids** | **List[str]** |  | 
 **name** | **str** |  | 
 **files_filesets** | **str** |  | [optional] 
-**preferred_assay_titles** | **List[str]** |  | [optional] 
+**protein_1** | **str** |  | 
+**protein_2** | **str** |  | 
 
 ## Example
 

@@ -16,9 +16,12 @@ docs/CaddScores.md
 docs/CellTypes.md
 docs/CellTypes2.md
 docs/CodingVariant.md
-docs/CodingVariants.md
+docs/CodingVariant31.md
 docs/CodingVariantsFromGenes.md
 docs/CodingVariantsFromPhenotypes.md
+docs/CodingVariantsFromProteinsProteins.md
+docs/CodingVariantsFromProteinsProteinsCodingVariant.md
+docs/CodingVariantsFromProteinsProteinsProteinsProteins.md
 docs/CodingVariantsSummary.md
 docs/CollectionEndpoints.md
 docs/Complex.md
@@ -133,7 +136,8 @@ docs/ProteinsFromVariants.md
 docs/ProteinsFromVariantsBiosampleTerm.md
 docs/ProteinsFromVariantsProteinComplex.md
 docs/ProteinsProteins.md
-docs/ProteinsProteinsProtein1.md
+docs/ProteinsProteins19.md
+docs/ProteinsProteins19Protein1.md
 docs/QtlSummaryEndpoint.md
 docs/Qtls.md
 docs/Qtls3.md
@@ -192,9 +196,12 @@ igvf_catalog_async_client/models/cadd_scores.py
 igvf_catalog_async_client/models/cell_types.py
 igvf_catalog_async_client/models/cell_types2.py
 igvf_catalog_async_client/models/coding_variant.py
-igvf_catalog_async_client/models/coding_variants.py
+igvf_catalog_async_client/models/coding_variant31.py
 igvf_catalog_async_client/models/coding_variants_from_genes.py
 igvf_catalog_async_client/models/coding_variants_from_phenotypes.py
+igvf_catalog_async_client/models/coding_variants_from_proteins_proteins.py
+igvf_catalog_async_client/models/coding_variants_from_proteins_proteins_coding_variant.py
+igvf_catalog_async_client/models/coding_variants_from_proteins_proteins_proteins_proteins.py
 igvf_catalog_async_client/models/coding_variants_summary.py
 igvf_catalog_async_client/models/collection_endpoints.py
 igvf_catalog_async_client/models/complex.py
@@ -309,7 +316,8 @@ igvf_catalog_async_client/models/proteins_from_variants.py
 igvf_catalog_async_client/models/proteins_from_variants_biosample_term.py
 igvf_catalog_async_client/models/proteins_from_variants_protein_complex.py
 igvf_catalog_async_client/models/proteins_proteins.py
-igvf_catalog_async_client/models/proteins_proteins_protein1.py
+igvf_catalog_async_client/models/proteins_proteins19.py
+igvf_catalog_async_client/models/proteins_proteins19_protein1.py
 igvf_catalog_async_client/models/qtl_summary_endpoint.py
 igvf_catalog_async_client/models/qtls.py
 igvf_catalog_async_client/models/qtls3.py

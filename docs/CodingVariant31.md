@@ -1,4 +1,4 @@
-# CodingVariants
+# CodingVariant31
 
 
 ## Properties
@@ -40,19 +40,19 @@ Name | Type | Description | Notes
 ## Example
 
 ```python
-from igvf_catalog_async_client.models.coding_variants import CodingVariants
+from igvf_catalog_async_client.models.coding_variant31 import CodingVariant31
 
 # TODO update the JSON string below
 json = "{}"
-# create an instance of CodingVariants from a JSON string
-coding_variants_instance = CodingVariants.from_json(json)
+# create an instance of CodingVariant31 from a JSON string
+coding_variant31_instance = CodingVariant31.from_json(json)
 # print the JSON string representation of the object
-print(CodingVariants.to_json())
+print(CodingVariant31.to_json())
 
 # convert the object into a dict
-coding_variants_dict = coding_variants_instance.to_dict()
-# create an instance of CodingVariants from a dict
-coding_variants_from_dict = CodingVariants.from_dict(coding_variants_dict)
+coding_variant31_dict = coding_variant31_instance.to_dict()
+# create an instance of CodingVariant31 from a dict
+coding_variant31_from_dict = CodingVariant31.from_dict(coding_variant31_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

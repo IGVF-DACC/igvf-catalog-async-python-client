@@ -8,8 +8,8 @@ Our database uses 0-based, half-open coordinates for genomic coordinates in the 
 
 Data is licensed under the <a href=https://creativecommons.org/licenses/by/4.0/ target=\"_blank\">Creative Commons license</a> and the software is licensed under the <a href=https://spdx.org/licenses/MIT.html target=\"_blank\">MIT license</a>.
 
-- API version: 1.3.1.dev20261202222459
-- Package version: 1.3.1.dev20261202222459
+- API version: 1.3.1.dev20261203195357
+- Package version: 1.3.1.dev20261203195357
 - Generator version: 7.14.0
 
 This package is generated with [OpenAPI Generator](https://openapi-generator.tech) by
@@ -206,6 +206,7 @@ Class | Method | HTTP request | Description
 *AsyncIgvfCatalogApi* | [**variants_from_drugs**](docs/AsyncIgvfCatalogApi.md#variants_from_drugs) | **GET** /drugs/variants | 
 *AsyncIgvfCatalogApi* | [**files_filesets**](docs/AsyncIgvfCatalogApi.md#files_filesets) | **GET** /files-filesets | 
 *AsyncIgvfCatalogApi* | [**llm_query**](docs/AsyncIgvfCatalogApi.md#llm_query) | **POST** /llm-query | 
+*AsyncIgvfCatalogApi* | [**proteins_proteins_from_coding_variants**](docs/AsyncIgvfCatalogApi.md#proteins_proteins_from_coding_variants) | **GET** /coding-variants/ppi | 
 *AsyncIgvfCatalogApi* | [**collection_endpoints**](docs/AsyncIgvfCatalogApi.md#collection_endpoints) | **GET** /collection-endpoints | 
 *AsyncIgvfCatalogApi* | [**gene_programs**](docs/AsyncIgvfCatalogApi.md#gene_programs) | **GET** /gene-programs | 
 *AsyncIgvfCatalogApi* | [**gene_programs_gene_programs**](docs/AsyncIgvfCatalogApi.md#gene_programs_gene_programs) | **GET** /gene-programs/gene-programs | 
@@ -215,6 +216,7 @@ Class | Method | HTTP request | Description
 *AsyncIgvfCatalogApi* | [**genes_transcripts_genomic_elements**](docs/AsyncIgvfCatalogApi.md#genes_transcripts_genomic_elements) | **GET** /genes/transcripts/genomic-elements | 
 *AsyncIgvfCatalogApi* | [**genes_variants_score_summary**](docs/AsyncIgvfCatalogApi.md#genes_variants_score_summary) | **GET** /genes/variants/score-summary | 
 *AsyncIgvfCatalogApi* | [**nearest_genes**](docs/AsyncIgvfCatalogApi.md#nearest_genes) | **GET** /nearest-genes | 
+*AsyncIgvfCatalogApi* | [**coding_variants_from_proteins_proteins**](docs/AsyncIgvfCatalogApi.md#coding_variants_from_proteins_proteins) | **GET** /ppi/coding-variants | 
 
 ## Documentation For Models
 
@@ -234,9 +236,12 @@ Class | Method | HTTP request | Description
  - [CellTypes](docs/CellTypes.md)
  - [CellTypes2](docs/CellTypes2.md)
  - [CodingVariant](docs/CodingVariant.md)
- - [CodingVariants](docs/CodingVariants.md)
+ - [CodingVariant31](docs/CodingVariant31.md)
  - [CodingVariantsFromGenes](docs/CodingVariantsFromGenes.md)
  - [CodingVariantsFromPhenotypes](docs/CodingVariantsFromPhenotypes.md)
+ - [CodingVariantsFromProteinsProteins](docs/CodingVariantsFromProteinsProteins.md)
+ - [CodingVariantsFromProteinsProteinsCodingVariant](docs/CodingVariantsFromProteinsProteinsCodingVariant.md)
+ - [CodingVariantsFromProteinsProteinsProteinsProteins](docs/CodingVariantsFromProteinsProteinsProteinsProteins.md)
  - [CodingVariantsSummary](docs/CodingVariantsSummary.md)
  - [CollectionEndpoints](docs/CollectionEndpoints.md)
  - [Complex](docs/Complex.md)
@@ -351,7 +356,8 @@ Class | Method | HTTP request | Description
  - [ProteinsFromVariantsBiosampleTerm](docs/ProteinsFromVariantsBiosampleTerm.md)
  - [ProteinsFromVariantsProteinComplex](docs/ProteinsFromVariantsProteinComplex.md)
  - [ProteinsProteins](docs/ProteinsProteins.md)
- - [ProteinsProteinsProtein1](docs/ProteinsProteinsProtein1.md)
+ - [ProteinsProteins19](docs/ProteinsProteins19.md)
+ - [ProteinsProteins19Protein1](docs/ProteinsProteins19Protein1.md)
  - [QtlSummaryEndpoint](docs/QtlSummaryEndpoint.md)
  - [Qtls](docs/Qtls.md)
  - [Qtls3](docs/Qtls3.md)

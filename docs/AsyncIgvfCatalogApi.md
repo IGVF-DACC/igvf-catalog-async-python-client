@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**coding_variants_count_from_gene**](AsyncIgvfCatalogApi.md#coding_variants_count_from_gene) | **GET** /coding-variants/phenotypes-count | 
 [**coding_variants_from_genes**](AsyncIgvfCatalogApi.md#coding_variants_from_genes) | **GET** /genes/coding-variants/scores | 
 [**coding_variants_from_phenotypes**](AsyncIgvfCatalogApi.md#coding_variants_from_phenotypes) | **GET** /phenotypes/coding-variants | 
+[**coding_variants_from_proteins_proteins**](AsyncIgvfCatalogApi.md#coding_variants_from_proteins_proteins) | **GET** /ppi/coding-variants | 
 [**coding_variants_from_variants**](AsyncIgvfCatalogApi.md#coding_variants_from_variants) | **GET** /variants/coding-variants | 
 [**coding_variants_summary**](AsyncIgvfCatalogApi.md#coding_variants_summary) | **GET** /coding-variants/phenotypes/score-summary | 
 [**collection_endpoints**](AsyncIgvfCatalogApi.md#collection_endpoints) | **GET** /collection-endpoints | 
@@ -76,6 +77,7 @@ Method | HTTP request | Description
 [**proteins_from_transcripts**](AsyncIgvfCatalogApi.md#proteins_from_transcripts) | **GET** /transcripts/proteins | 
 [**proteins_from_variants**](AsyncIgvfCatalogApi.md#proteins_from_variants) | **GET** /variants/proteins | 
 [**proteins_proteins**](AsyncIgvfCatalogApi.md#proteins_proteins) | **GET** /proteins/proteins | 
+[**proteins_proteins_from_coding_variants**](AsyncIgvfCatalogApi.md#proteins_proteins_from_coding_variants) | **GET** /coding-variants/ppi | 
 [**qtl_summary_endpoint**](AsyncIgvfCatalogApi.md#qtl_summary_endpoint) | **GET** /variants/genes/summary | 
 [**qtls**](AsyncIgvfCatalogApi.md#qtls) | **GET** /qtls | 
 [**studies**](AsyncIgvfCatalogApi.md#studies) | **GET** /studies | 
@@ -441,7 +443,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **coding_variants**
-> List[CodingVariants] coding_variants(id=id, name=name, hgvsp=hgvsp, protein_id=protein_id, uniprot_name=uniprot_name, gene_name=gene_name, amino_acid_position=amino_acid_position, alt_amino_acid=alt_amino_acid, transcript_id=transcript_id, page=page, limit=limit)
+> List[CodingVariant31] coding_variants(id=id, name=name, hgvsp=hgvsp, protein_id=protein_id, uniprot_name=uniprot_name, gene_name=gene_name, amino_acid_position=amino_acid_position, alt_amino_acid=alt_amino_acid, transcript_id=transcript_id, page=page, limit=limit)
 
 Retrieve coding variants annotations. <br>   At least one of these fields is required: id, name, hgvsp, protein_id, uniprot_name, gene_name, transcript_id. <br>   alt_amino_acid filters by the alternate amino acid at the given position (single-letter code, use * for stop codon). <br>   Example: name = SAMD7_ENST00000335556_p.Gly253Asp_c.758_759delinsAC <br>   id = SAMD7_ENST00000335556_p.Gly253Asp_c.758_759delinsAC, <br>   hgvsp = p.Gly253Asp, <br>   gene_name = SAMD7, <br>   protein_id = ENSP00000334668, <br>   uniprot_name = SAMD7_HUMAN, <br>   amino_acid_position = 253 (range values are also available, e.g: range:0-2), <br>   alt_amino_acid = D, <br>   transcript_id = ENST00000335556.<br>   The limit parameter controls the page size and can not exceed 25. <br>   Pagination is 0-based.
 
@@ -450,7 +452,7 @@ Retrieve coding variants annotations. <br>   At least one of these fields is req
 
 ```python
 import igvf_catalog_async_client
-from igvf_catalog_async_client.models.coding_variants import CodingVariants
+from igvf_catalog_async_client.models.coding_variant31 import CodingVariant31
 from igvf_catalog_async_client.rest import ApiException
 from pprint import pprint
 
@@ -506,7 +508,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**List[CodingVariants]**](CodingVariants.md)
+[**List[CodingVariant31]**](CodingVariant31.md)
 
 ### Authorization
 
@@ -768,8 +770,114 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **coding_variants_from_proteins_proteins**
+> List[CodingVariantsFromProteinsProteins] coding_variants_from_proteins_proteins(protein_id=protein_id, protein_name=protein_name, uniprot_name=uniprot_name, uniprot_full_name=uniprot_full_name, dbxrefs=dbxrefs, associated_protein_id=associated_protein_id, associated_protein_name=associated_protein_name, associated_uniprot_name=associated_uniprot_name, associated_uniprot_full_name=associated_uniprot_full_name, associated_dbxrefs=associated_dbxrefs, method=method, files_fileset=files_fileset, consensus_score=consensus_score, wt_consensus_score=wt_consensus_score, log2_fc=log2_fc, organism=organism, verbose=verbose, page=page, limit=limit)
+
+Retrieve coding variants tested against a protein-protein interaction (PPI), from Vidal-lab arrayed semi-qY2H assays. consensus_score/wt_consensus_score are arrayed semi-qY2H interaction scores for the variant and reference PPI; log2FC is their log2 fold change.<br>     At least one of these fields is required (either protein in the pair): protein_id, protein_name, uniprot_name, uniprot_full_name, dbxrefs, associated_protein_id, associated_protein_name, associated_uniprot_name, associated_uniprot_full_name, associated_dbxrefs. consensus_score, wt_consensus_score, and log2FC accept gt:, gte:, lt:, lte:.<br>     The limit parameter controls the page size and can not exceed 100. <br>     Pagination is 0-based. <br> <br>     <div class="method-examples"> <strong>Examples by method</strong> <p class="method-example-description">These examples are grouped by method; use the <code>method</code> filter to return data from a specific method.</p> <div class="method-example-tabs"> <button class="method-example-tab is-active" data-method-example-tab="semi-qy2h">Arrayed semi-qY2H</button> </div> <div class="method-example-panel is-active" data-method-example-panel="semi-qy2h"> <strong>Arrayed semi-qY2H:</strong> <div class="method-query-example"> <strong>Single interaction pair</strong>  <ul> <li>protein_name = ACSF3</li> <li>associated_protein_name = KRT40</li> </ul> </div> <div class="method-query-example"> <strong>Group results</strong>  <ul> <li>protein_name = ACSF3</li> <li>method = Arrayed semi-qY2H</li> </ul> </div> </div> </div>
+
+### Example
+
+
+```python
+import igvf_catalog_async_client
+from igvf_catalog_async_client.models.coding_variants_from_proteins_proteins import CodingVariantsFromProteinsProteins
+from igvf_catalog_async_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://catalog-api-dev.demo.igvf.org/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = igvf_catalog_async_client.Configuration(
+    host = "https://catalog-api-dev.demo.igvf.org/api"
+)
+
+
+# Enter a context with an instance of the API client
+async with igvf_catalog_async_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = igvf_catalog_async_client.AsyncIgvfCatalogApi(api_client)
+    protein_id = 'protein_id_example' # str |  (optional)
+    protein_name = 'protein_name_example' # str |  (optional)
+    uniprot_name = 'uniprot_name_example' # str |  (optional)
+    uniprot_full_name = 'uniprot_full_name_example' # str |  (optional)
+    dbxrefs = 'dbxrefs_example' # str |  (optional)
+    associated_protein_id = 'associated_protein_id_example' # str |  (optional)
+    associated_protein_name = 'associated_protein_name_example' # str |  (optional)
+    associated_uniprot_name = 'associated_uniprot_name_example' # str |  (optional)
+    associated_uniprot_full_name = 'associated_uniprot_full_name_example' # str |  (optional)
+    associated_dbxrefs = 'associated_dbxrefs_example' # str |  (optional)
+    method = 'method_example' # str |  (optional)
+    files_fileset = 'files_fileset_example' # str |  (optional)
+    consensus_score = 'consensus_score_example' # str |  (optional)
+    wt_consensus_score = 'wt_consensus_score_example' # str |  (optional)
+    log2_fc = 'log2_fc_example' # str |  (optional)
+    organism = Homo sapiens # str |  (optional) (default to Homo sapiens)
+    verbose = false # str |  (optional) (default to false)
+    page = 0 # int |  (optional) (default to 0)
+    limit = 56 # int |  (optional)
+
+    try:
+        api_response = await api_instance.coding_variants_from_proteins_proteins(protein_id=protein_id, protein_name=protein_name, uniprot_name=uniprot_name, uniprot_full_name=uniprot_full_name, dbxrefs=dbxrefs, associated_protein_id=associated_protein_id, associated_protein_name=associated_protein_name, associated_uniprot_name=associated_uniprot_name, associated_uniprot_full_name=associated_uniprot_full_name, associated_dbxrefs=associated_dbxrefs, method=method, files_fileset=files_fileset, consensus_score=consensus_score, wt_consensus_score=wt_consensus_score, log2_fc=log2_fc, organism=organism, verbose=verbose, page=page, limit=limit)
+        print("The response of AsyncIgvfCatalogApi->coding_variants_from_proteins_proteins:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AsyncIgvfCatalogApi->coding_variants_from_proteins_proteins: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **protein_id** | **str**|  | [optional] 
+ **protein_name** | **str**|  | [optional] 
+ **uniprot_name** | **str**|  | [optional] 
+ **uniprot_full_name** | **str**|  | [optional] 
+ **dbxrefs** | **str**|  | [optional] 
+ **associated_protein_id** | **str**|  | [optional] 
+ **associated_protein_name** | **str**|  | [optional] 
+ **associated_uniprot_name** | **str**|  | [optional] 
+ **associated_uniprot_full_name** | **str**|  | [optional] 
+ **associated_dbxrefs** | **str**|  | [optional] 
+ **method** | **str**|  | [optional] 
+ **files_fileset** | **str**|  | [optional] 
+ **consensus_score** | **str**|  | [optional] 
+ **wt_consensus_score** | **str**|  | [optional] 
+ **log2_fc** | **str**|  | [optional] 
+ **organism** | **str**|  | [optional] [default to Homo sapiens]
+ **verbose** | **str**|  | [optional] [default to false]
+ **page** | **int**|  | [optional] [default to 0]
+ **limit** | **int**|  | [optional] 
+
+### Return type
+
+[**List[CodingVariantsFromProteinsProteins]**](CodingVariantsFromProteinsProteins.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful response |  -  |
+**400** | Invalid input data |  -  |
+**401** | Authorization not provided |  -  |
+**403** | Insufficient access |  -  |
+**404** | Not found |  -  |
+**500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **coding_variants_from_variants**
-> List[CodingVariants] coding_variants_from_variants(spdi=spdi, hgvs=hgvs, ca_id=ca_id, variant_id=variant_id, page=page, limit=limit)
+> List[CodingVariant31] coding_variants_from_variants(spdi=spdi, hgvs=hgvs, ca_id=ca_id, variant_id=variant_id, page=page, limit=limit)
 
 Retrieve coding variants from dbSNFP associated with a variant.<br>     Example: variant_id = NC_000001.11:65564:A:T, <br>     spdi = NC_000001.11:65564:A:T, <br>     hgvs = NC_000001.11:g.65565A>T, <br>     ca_id = CA337806511, <br>     The limit parameter controls the page size and can not exceed 500.
 
@@ -778,7 +886,7 @@ Retrieve coding variants from dbSNFP associated with a variant.<br>     Example:
 
 ```python
 import igvf_catalog_async_client
-from igvf_catalog_async_client.models.coding_variants import CodingVariants
+from igvf_catalog_async_client.models.coding_variant31 import CodingVariant31
 from igvf_catalog_async_client.rest import ApiException
 from pprint import pprint
 
@@ -824,7 +932,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**List[CodingVariants]**](CodingVariants.md)
+[**List[CodingVariant31]**](CodingVariant31.md)
 
 ### Authorization
 
@@ -6280,7 +6388,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **proteins_proteins**
-> List[ProteinsProteins] proteins_proteins(protein_id=protein_id, protein_name=protein_name, uniprot_name=uniprot_name, uniprot_full_name=uniprot_full_name, dbxrefs=dbxrefs, associated_protein_id=associated_protein_id, associated_protein_name=associated_protein_name, associated_uniprot_name=associated_uniprot_name, associated_uniprot_full_name=associated_uniprot_full_name, associated_dbxrefs=associated_dbxrefs, pmid=pmid, detection_method=detection_method, interaction_type=interaction_type, label=label, method=method, source=source, files_fileset=files_fileset, organism=organism, verbose=verbose, page=page, limit=limit)
+> List[ProteinsProteins19] proteins_proteins(protein_id=protein_id, protein_name=protein_name, uniprot_name=uniprot_name, uniprot_full_name=uniprot_full_name, dbxrefs=dbxrefs, associated_protein_id=associated_protein_id, associated_protein_name=associated_protein_name, associated_uniprot_name=associated_uniprot_name, associated_uniprot_full_name=associated_uniprot_full_name, associated_dbxrefs=associated_dbxrefs, pmid=pmid, detection_method=detection_method, interaction_type=interaction_type, label=label, method=method, source=source, files_fileset=files_fileset, organism=organism, verbose=verbose, page=page, limit=limit)
 
 Retrieve protein-protein interactions.<br>   Set verbose = true to retrieve full info on the proteins. <br>   Protein IDs support the following formats: ENSP00000384707.1 or ENSP00000384707 (Ensembl IDs) or P49711-2 (Uniprot ids)<br>   Example: protein_id = ENSP00000384707.1, <br>   protein_name = CTCF, <br>   uniprot_name = CTCF_HUMAN, <br>   uniprot_full_name = Transcriptional repressor CTCF, <br>   dbxrefs = P49711, <br>   detection_method = affinity chromatography technology, <br>   interaction_type = physical association, <br>   pmid = 28514442, <br>   associated_protein_id = ENSP00000428899, <br>   associated_protein_name = TNPO1, <br>   associated_uniprot_name = TNPO1_HUMAN, <br>   associated_uniprot_full_name = Transportin-1, <br>   associated_dbxrefs = DIP-29335N, <br>   label = affinity chromatography technology, <br>   method = physical association, <br>   source = BioGRID, <br>   files_fileset = IGVFFI4317VDGK, <br>   organism = Homo sapiens. <br>   The limit parameter controls the page size and can not exceed 250. <br>   Pagination is 0-based.
 
@@ -6289,7 +6397,7 @@ Retrieve protein-protein interactions.<br>   Set verbose = true to retrieve full
 
 ```python
 import igvf_catalog_async_client
-from igvf_catalog_async_client.models.proteins_proteins import ProteinsProteins
+from igvf_catalog_async_client.models.proteins_proteins19 import ProteinsProteins19
 from igvf_catalog_async_client.rest import ApiException
 from pprint import pprint
 
@@ -6365,7 +6473,117 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**List[ProteinsProteins]**](ProteinsProteins.md)
+[**List[ProteinsProteins19]**](ProteinsProteins19.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful response |  -  |
+**400** | Invalid input data |  -  |
+**401** | Authorization not provided |  -  |
+**403** | Insufficient access |  -  |
+**404** | Not found |  -  |
+**500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **proteins_proteins_from_coding_variants**
+> List[CodingVariantsFromProteinsProteins] proteins_proteins_from_coding_variants(coding_variant_name=coding_variant_name, hgvsp=hgvsp, protein_id=protein_id, uniprot_name=uniprot_name, gene_name=gene_name, amino_acid_position=amino_acid_position, alt_amino_acid=alt_amino_acid, transcript_id=transcript_id, associated_protein_id=associated_protein_id, associated_protein_name=associated_protein_name, associated_uniprot_name=associated_uniprot_name, associated_dbxrefs=associated_dbxrefs, method=method, files_fileset=files_fileset, consensus_score=consensus_score, wt_consensus_score=wt_consensus_score, log2_fc=log2_fc, organism=organism, verbose=verbose, page=page, limit=limit)
+
+Retrieve protein-protein interactions (PPI) tested against a coding variant, from Vidal-lab arrayed semi-qY2H assays. consensus_score/wt_consensus_score are arrayed semi-qY2H interaction scores for the variant and reference PPI; log2FC is their log2 fold change.<br>     At least one of these fields is required: coding_variant_name, hgvsp, protein_id, uniprot_name, gene_name, amino_acid_position, alt_amino_acid, transcript_id. Optionally narrow to a specific interaction partner with associated_protein_id, associated_protein_name, associated_uniprot_name, or associated_dbxrefs. consensus_score, wt_consensus_score, and log2FC accept gt:, gte:, lt:, lte:.<br>     The limit parameter controls the page size and can not exceed 100. <br>     Pagination is 0-based. <br> <br>     <div class="method-examples"> <strong>Examples by method</strong> <p class="method-example-description">These examples are grouped by method; use the <code>method</code> filter to return data from a specific method.</p> <div class="method-example-tabs"> <button class="method-example-tab is-active" data-method-example-tab="semi-qy2h">Arrayed semi-qY2H</button> </div> <div class="method-example-panel is-active" data-method-example-panel="semi-qy2h"> <strong>Arrayed semi-qY2H:</strong> <div class="method-query-example"> <strong>Single result</strong>  <ul> <li>coding_variant_name = ACSF3_ENST00000317447_p.Pro243Leu_c.728C-T</li> <li>method = Arrayed semi-qY2H</li> </ul> </div> <div class="method-query-example"> <strong>Narrowed to a specific interaction partner</strong>  <ul> <li>coding_variant_name = ACSF3_ENST00000317447_p.Pro243Leu_c.728C-T</li> <li>associated_protein_name = KRT40</li> </ul> </div> <div class="method-query-example"> <strong>Group results</strong>  <ul> <li>gene_name = ACSF3</li> <li>method = Arrayed semi-qY2H</li> </ul> </div> </div> </div>
+
+### Example
+
+
+```python
+import igvf_catalog_async_client
+from igvf_catalog_async_client.models.coding_variants_from_proteins_proteins import CodingVariantsFromProteinsProteins
+from igvf_catalog_async_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://catalog-api-dev.demo.igvf.org/api
+# See configuration.py for a list of all supported configuration parameters.
+configuration = igvf_catalog_async_client.Configuration(
+    host = "https://catalog-api-dev.demo.igvf.org/api"
+)
+
+
+# Enter a context with an instance of the API client
+async with igvf_catalog_async_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = igvf_catalog_async_client.AsyncIgvfCatalogApi(api_client)
+    coding_variant_name = 'coding_variant_name_example' # str |  (optional)
+    hgvsp = 'hgvsp_example' # str |  (optional)
+    protein_id = 'protein_id_example' # str |  (optional)
+    uniprot_name = 'uniprot_name_example' # str |  (optional)
+    gene_name = 'gene_name_example' # str |  (optional)
+    amino_acid_position = 'amino_acid_position_example' # str |  (optional)
+    alt_amino_acid = 'alt_amino_acid_example' # str |  (optional)
+    transcript_id = 'transcript_id_example' # str |  (optional)
+    associated_protein_id = 'associated_protein_id_example' # str |  (optional)
+    associated_protein_name = 'associated_protein_name_example' # str |  (optional)
+    associated_uniprot_name = 'associated_uniprot_name_example' # str |  (optional)
+    associated_dbxrefs = 'associated_dbxrefs_example' # str |  (optional)
+    method = 'method_example' # str |  (optional)
+    files_fileset = 'files_fileset_example' # str |  (optional)
+    consensus_score = 'consensus_score_example' # str |  (optional)
+    wt_consensus_score = 'wt_consensus_score_example' # str |  (optional)
+    log2_fc = 'log2_fc_example' # str |  (optional)
+    organism = Homo sapiens # str |  (optional) (default to Homo sapiens)
+    verbose = false # str |  (optional) (default to false)
+    page = 0 # int |  (optional) (default to 0)
+    limit = 56 # int |  (optional)
+
+    try:
+        api_response = await api_instance.proteins_proteins_from_coding_variants(coding_variant_name=coding_variant_name, hgvsp=hgvsp, protein_id=protein_id, uniprot_name=uniprot_name, gene_name=gene_name, amino_acid_position=amino_acid_position, alt_amino_acid=alt_amino_acid, transcript_id=transcript_id, associated_protein_id=associated_protein_id, associated_protein_name=associated_protein_name, associated_uniprot_name=associated_uniprot_name, associated_dbxrefs=associated_dbxrefs, method=method, files_fileset=files_fileset, consensus_score=consensus_score, wt_consensus_score=wt_consensus_score, log2_fc=log2_fc, organism=organism, verbose=verbose, page=page, limit=limit)
+        print("The response of AsyncIgvfCatalogApi->proteins_proteins_from_coding_variants:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AsyncIgvfCatalogApi->proteins_proteins_from_coding_variants: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **coding_variant_name** | **str**|  | [optional] 
+ **hgvsp** | **str**|  | [optional] 
+ **protein_id** | **str**|  | [optional] 
+ **uniprot_name** | **str**|  | [optional] 
+ **gene_name** | **str**|  | [optional] 
+ **amino_acid_position** | **str**|  | [optional] 
+ **alt_amino_acid** | **str**|  | [optional] 
+ **transcript_id** | **str**|  | [optional] 
+ **associated_protein_id** | **str**|  | [optional] 
+ **associated_protein_name** | **str**|  | [optional] 
+ **associated_uniprot_name** | **str**|  | [optional] 
+ **associated_dbxrefs** | **str**|  | [optional] 
+ **method** | **str**|  | [optional] 
+ **files_fileset** | **str**|  | [optional] 
+ **consensus_score** | **str**|  | [optional] 
+ **wt_consensus_score** | **str**|  | [optional] 
+ **log2_fc** | **str**|  | [optional] 
+ **organism** | **str**|  | [optional] [default to Homo sapiens]
+ **verbose** | **str**|  | [optional] [default to false]
+ **page** | **int**|  | [optional] [default to 0]
+ **limit** | **int**|  | [optional] 
+
+### Return type
+
+[**List[CodingVariantsFromProteinsProteins]**](CodingVariantsFromProteinsProteins.md)
 
 ### Authorization
 
